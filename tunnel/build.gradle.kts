@@ -123,7 +123,11 @@ publishing {
     }
 }
 
-signing {
-    useGpgCmd()
-    sign(publishing.publications)
+// Only sign if not building on JitPack
+val isJitPack = providers.environmentVariable("JITPACK").isPresent
+if (!isJitPack) {
+    signing {
+        useGpgCmd()
+        sign(publishing.publications)
+    }
 }
